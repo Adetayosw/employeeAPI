@@ -2,6 +2,7 @@ package adetayo.employeeManagement.service.impl;
 
 import adetayo.employeeManagement.dto.mapper.EmployeeMapper;
 import adetayo.employeeManagement.dto.request.CreateEmployeeRequest;
+import adetayo.employeeManagement.dto.request.PartialUpdateEmployeeRequest;
 import adetayo.employeeManagement.dto.request.UpdateEmployeeRequest;
 import adetayo.employeeManagement.dto.response.EmployeeResponse;
 import adetayo.employeeManagement.entity.Employee;
@@ -69,7 +70,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public EmployeeResponse partialUpdateEmployee(Long id, UpdateEmployeeRequest request){
+    public EmployeeResponse partialUpdateEmployee(Long id, PartialUpdateEmployeeRequest request){
         Employee employee = findEmployeeOrThrow(id);
         if(request.getEmail() != null){
 
@@ -82,6 +83,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         if(request.getLastName() != null) employee.setLastName(request.getLastName());
         if(request.getJobTitle() != null) employee.setJobTitle(request.getJobTitle());
         if(request.getSalary() != null) employee.setSalary(request.getSalary());
+        if(request.getDepartment() != null) employee.setDepartment(request.getDepartment());
         if(request.getPhoneNumber() != null) employee.setPhoneNumber(request.getPhoneNumber());
         Employee updatedEmployee = employeeRepository.save(employee);
         return employeeMapper.toResponse(updatedEmployee);
