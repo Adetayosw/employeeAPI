@@ -11,6 +11,8 @@ import adetayo.employeeManagement.exception.ResourceNotFoundException;
 import adetayo.employeeManagement.repository.EmployeeRepository;
 import adetayo.employeeManagement.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -35,14 +37,12 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<EmployeeResponse> getAllEmployees(String department){
-        List<Employee> employees = (department != null && !department.isEmpty())
-                ? employeeRepository.findByDepartmentIgnoreCase(department):
-                employeeRepository.findAll();
-        return employees.stream()
-                .map(employeeMapper::toResponse)
-                .toList();
+    public Page<EmployeeResponse> getAllEmployees(String department, Pageable pageable) {
+        Page<Employee> employees = (department != null && !department.isEmpty())
+                ? employeeRepository.findByDepartmentIgnoreCase(department, pageable)
+                : employeeRepository.findAll(pageable);
 
+        return employees.map(employeeMapper::toResponse);
     }
 
     @Override

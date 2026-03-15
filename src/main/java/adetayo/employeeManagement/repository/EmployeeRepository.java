@@ -1,6 +1,8 @@
 package adetayo.employeeManagement.repository;
 
 import adetayo.employeeManagement.entity.Employee;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -18,7 +20,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     boolean existsByEmailAndIdNot(String email, Long id);
 
-    List<Employee> findByDepartmentIgnoreCase(String department);
+    Page<Employee> findByDepartmentIgnoreCase(String department, Pageable pageable);
     Optional<Employee> findByEmail(String email);
 
     @Query("SELECT e FROM Employee e WHERE " +
