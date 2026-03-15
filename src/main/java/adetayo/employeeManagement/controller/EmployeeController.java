@@ -35,9 +35,9 @@ public class EmployeeController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<EmployeeResponse>>> getAllEmployee(
-            @RequestParam(required = false) String department
+            @RequestParam(required = false) String dept
     ){
-        List<EmployeeResponse> employees = employeeService.getAllEmployees(department);
+        List<EmployeeResponse> employees = employeeService.getAllEmployees(dept);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success("Employee List", employees));
 
     }
